@@ -1,0 +1,215 @@
+
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "usuario": "admin",
+      "senha": "123",
+      "tipo": "administrador",
+      "perfil": "Administrador"
+    },
+    {
+      "id": 2,
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem",
+      "perfil": "Triagem"
+    },
+    {
+      "id": 3,
+      "usuario": "luiza",
+      "senha": "123",
+      "tipo": "atendimento",
+      "perfil": "Atendimento"
+    },
+    {
+      "id": 4,
+      "usuario": "ste",
+      "senha": "123",
+      "tipo": "atendimento",
+      "perfil": "Atendimento"
+    },
+    {
+      "id": 5,
+      "usuario": "maria",
+      "senha": "123",
+      "tipo": "atendimento",
+      "perfil": "Atendimento"
+    },
+    {
+      "id": 6,
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico",
+      "perfil": "Médico"
+    },
+    {
+      "id": 7,
+      "usuario": "medicacoes",
+      "senha": "123",
+      "tipo": "medicacoes",
+      "perfil": "Medicações"
+    },
+    {
+      "id": 8,
+      "usuario": "tv",
+      "senha": "123",
+      "tipo": "tv",
+      "perfil": "TV"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1,
+      "nome": "julia carvalho sampaio",
+      "cpf": "22234587645",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "criadoEm": "2026-11-06T12:54:45.466Z"
+    },
+    {
+      "id": 2,
+      "nome": "luiza",
+      "cpf": "2345712345",
+      "tipo": "Particular",
+      "status": "consulta",
+      "criadoEm": "2026-11-06T13:01:10.161Z"
+    },
+    {
+      "id": 3,
+      "nome": "ste",
+      "cpf": "1238954367",
+      "tipo": "Particular",
+      "status": "consulta",
+      "criadoEm": "2026-11-06T13:05:17.153Z"
+    },
+    {
+      "id": 4,
+      "nome": "maria",
+      "cpf": "34523487656",
+      "tipo": "Convenio",
+      "status": "finalizado",
+      "criadoEm": "2026-11-06T13:11:34.914Z"
+    }
+  ],
+  "triagens": [
+    {
+      "id": 1,
+      "nome": "julia carvalho",
+      "sintoma": "resfriado",
+      "temperatura": 40,
+      "alergia": "ablha",
+      "observacao": "",
+      "risco": "vermelho",
+      "criadoEm": "2026-11-06T12:54:07.298Z"
+    },
+    {
+      "id": 2,
+      "nome": "luiza",
+      "sintoma": "avc",
+      "temperatura": 39,
+      "alergia": "dipirona",
+      "observacao": "nao de dipirona",
+      "risco": "vermelho",
+      "criadoEm": "2026-11-06T13:02:08.321Z"
+    },
+    {
+      "id": 3,
+      "nome": "ste",
+      "sintoma": "falta_ar_moderada",
+      "temperatura": 40,
+      "alergia": "soro fisiologico",
+      "observacao": "alergia",
+      "risco": "vermelho",
+      "criadoEm": "2026-11-06T13:06:15.449Z"
+    },
+    {
+      "id": 4,
+      "nome": "maria",
+      "sintoma": "diarreia",
+      "temperatura": 38,
+      "alergia": "dipirona",
+      "observacao": "alergia a dipirona",
+      "risco": "amarelo",
+      "criadoEm": "2026-11-06T13:12:32.977Z"
+    },
+    {
+      "id": 5,
+      "nome": "luiz",
+      "sintoma": "tosse",
+      "temperatura": 38,
+      "alergia": "nenhuma",
+      "observacao": "e o lula",
+      "risco": "verde",
+      "criadoEm": "2026-11-12T14:08:19.267Z"
+    }
+  ],
+  "consultas": [
+    {
+      "id": 1,
+      "paciente": "julia carvalho",
+      "diagnostico": "resfriado ",
+      "medicacao": "Registro de exemplo A",
+      "obs": "pegou virus",
+      "criadoEm": "2026-11-06T12:56:40.681Z"
+    },
+    {
+      "id": 2,
+      "paciente": "maria",
+      "diagnostico": "diarreia",
+      "medicacao": "Registro de exemplo A",
+      "obs": "alergia a dipirona",
+      "criadoEm": "2026-11-06T13:14:37.737Z"
+    },
+    {
+      "id": 3,
+      "paciente": "luiz",
+      "diagnostico": "tosse aguda",
+      "medicacao": "Nenhuma (demonstração)",
+      "obs": "e o lula",
+      "criadoEm": "2026-11-12T14:08:54.124Z"
+    }
+  ],
+  "medicacoes": [
+    {
+      "id": 1,
+      "paciente": "julia carvalho",
+      "diagnostico": "resfriado ",
+      "medicacao": "Registro de exemplo A",
+      "obs": "pegou virus",
+      "criadoEm": "2026-11-06T12:56:40.681Z"
+    },
+    {
+      "id": 2,
+      "paciente": "maria",
+      "diagnostico": "diarreia",
+      "medicacao": "Registro de exemplo A",
+      "obs": "alergia a dipirona",
+      "criadoEm": "2026-11-06T13:14:37.737Z"
+    },
+    {
+      "id": 3,
+      "paciente": "luiz",
+      "diagnostico": "tosse aguda",
+      "medicacao": "Nenhuma (demonstração)",
+      "obs": "e o lula",
+      "criadoEm": "2026-11-12T14:08:54.124Z"
+    }
+  ],
+  "chamadas": [
+    {
+      "id": 2,
+      "localTipo": "GUICHE",
+      "localNumero": "01",
+      "paciente": "maria",
+      "criadoEm": "2026-11-06T13:11:46.567Z"
+    },
+    {
+      "id": 1,
+      "localTipo": "GUICHE",
+      "localNumero": "01",
+      "paciente": "julia carvalho sampaio",
+      "criadoEm": "2026-11-06T12:54:51.705Z"
+    }
+  ]
+}

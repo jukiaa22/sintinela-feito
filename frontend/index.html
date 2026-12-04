@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Vida+ | Acesso ao sistema</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="login-page">
+
+  <main class="login-shell">
+
+    <section class="login-card">
+
+      <img class="login-logo" src="/frontend/Logótipo Júlia+ em Tons Lilás.png" alt="Vida+">
+
+      <p class="eyebrow">
+        GESTÃO DE SAÚDE • DEMONSTRAÇÃO
+      </p>
+
+      <h1>Vida<span>+</span></h1>
+
+      <p class="muted">
+        Entre para acessar o painel de atendimento.
+      </p>
+
+      <form id="loginForm">
+
+        <label for="usuario">Usuário</label>
+
+        <input
+          id="usuario"
+          type="text"
+          autocomplete="username"
+          placeholder="Digite seu usuário"
+          required
+        >
+
+        <label for="senha">Senha</label>
+
+        <input
+          id="senha"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Digite sua senha"
+          required
+        >
+
+        <button class="primary-btn" type="submit">
+          Entrar no sistema →
+        </button>
+
+      </form>
+
+      <p id="mensagem" class="form-message" role="status"></p>
+
+      <p class="login-foot">
+        Projeto acadêmico • Use somente dados fictícios
+      </p>
+
+    </section>
+
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const mensagem = document.getElementById("mensagem");
+      const botao = form.querySelector('button[type="submit"]');
+
+      const usuario = document.getElementById("usuario").value.trim();
+      const senha = document.getElementById("senha").value;
+
+      mensagem.textContent = "Verificando acesso...";
+      mensagem.className = "form-message";
+
+      botao.disabled = true;
+      botao.textContent = "Verificando...";
+
+      try {
+        const resposta = await fetch("/api/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            usuario: usuario,
+            senha: senha
+          })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+          throw new Error(
+            dados.erro ||
+            dados.mensagem ||
+            "Usuário ou senha inválidos."
+          );
+        }
+
+        if (!dados.pagina) {
+          throw new Error("Página de acesso não configurada.");
+        }
+
+        mensagem.textContent = "Login realizado! Redirecionando...";
+        mensagem.className = "form-message success";
+
+        window.location.href = dados.pagina;
+
+      } catch (erro) {
+        console.error("Erro no login:", erro);
+
+        mensagem.textContent = erro.message;
+        mensagem.className = "form-message error";
+
+        botao.disabled = false;
+        botao.textContent = "Entrar no sistema →";
+      }
+    });
+  </script>
+
+</body>
+</html>

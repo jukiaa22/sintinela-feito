@@ -1,0 +1,36 @@
+VIDA+ — PACOTE DE DEMONSTRAÇÃO
+
+ESTRUTURA:
+vida-mais-pronto/
+  api/index.js
+  db.json
+  package.json
+  frontend/index.html
+  frontend/admin.html
+  frontend/atendimento.html
+  frontend/triagem.html
+  frontend/medico.html
+  frontend/medicacoes.html
+  frontend/tv.html
+  frontend/logo.svg
+  frontend/css/style.css
+
+COMO EXECUTAR NO WINDOWS:
+1. Extraia a pasta vida-mais-pronto.
+2. Abra essa pasta no VS Code (Arquivo > Abrir Pasta).
+3. Abra Terminal > Novo Terminal.
+4. Execute: npm install
+5. Depois execute: npm start
+6. Abra: http://localhost:3000
+
+LOGIN DE DEMONSTRAÇÃO:
+Usuário: admin
+Senha: VidaMais123!
+
+ATENÇÃO:
+- Use apenas dados fictícios.
+- As rotas e telas são para demonstração escolar.
+- A classificação de risco existente na tela de triagem é apenas uma simulação e NÃO deve orientar atendimento real.
+- O projeto não tem autenticação/sessão robusta, controle de acesso real, auditoria ou proteção adequada para dados de saúde.
+- Não publique na internet nem use dados reais de pacientes.
+- A senha inicial está em texto no db.json por simplicidade da demonstração; não use esse modelo em produção.

@@ -1,0 +1,13 @@
+{
+  "name": "vida-mais-demonstracao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema acadêmico demonstrativo Vida+",
+  "main": "api/index.js",
+  "scripts": {
+    "start": "node api/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

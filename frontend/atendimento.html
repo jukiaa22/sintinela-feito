@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<nav class="top-nav">
+  <a class="brand" href="/"><img src="/frontend/imgg.png" alt=""> Vida+</a>
+  <div class="nav-links">
+    <a href="/atendimento.html">Atendimento</a>
+    <a href="/triagem.html">Triagem</a>
+    <a href="/medico.html">Médico</a>
+    <a href="/medicacoes.html">Medicações</a>
+    <a href="/tv.html">Painel TV</a>
+    <a href="/admin.html">Admin</a>
+  </div>
+  <a class="sair" href="/">Sair</a>
+</nav>
+
+
+  <div class="container">
+
+    <!-- LOGO DO HOSPITAL -->
+    <div class="logo-hospital">
+      <img src="/frontend/Logótipo Júlia+ em Tons Lilás.png" alt="Logo do Hospital">
+      <h1>Nome do Hospital</h1>
+      <p>Sistema de Atendimento</p>
+    </div>
+
+    <!-- CADASTRO -->
+    <h2>Atendimento</h2>
+
+    <input id="nome" type="text" placeholder="Nome">
+
+    <input id="cpf" type="text" placeholder="CPF">
+
+    <select id="tipo">
+      <option value="Convenio">Convênio</option>
+      <option value="Particular">Particular</option>
+    </select>
+
+    <input type="file" id="foto">
+
+    <button onclick="cadastrar()">Cadastrar</button>
+
+  </div>
+
+  <script>
+    function cadastrar() {
+
+      fetch("/atendimento", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          nome: nome.value,
+          cpf: cpf.value,
+          tipo: tipo.value
+        })
+      });
+
+      alert("Paciente enviado para triagem");
+    }
+  </script>
+
+</body>
+</html>

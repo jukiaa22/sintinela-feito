@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <title>Medicações Prescritas | Hospital Pro</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111f34;
+      margin: 0;
+      color: #263445;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #f1f4f8;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+
+    .cabecalho {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #dce2e9;
+    }
+
+    .logo-hospital img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 3px solid #3498db;
+      background: white;
+    }
+
+    .logo-hospital h1 {
+      color: #17365c;
+      margin-bottom: 5px;
+    }
+
+    .logo-hospital p {
+      color: #718096;
+      margin-top: 5px;
+    }
+
+    .titulo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .titulo h2 {
+      color: #17365c;
+      margin: 0;
+    }
+
+    .btn-atualizar {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-atualizar:hover {
+      background: #217dbb;
+    }
+
+    .pesquisa {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px;
+      border: 1px solid #d3dce7;
+      border-radius: 9px;
+      font-size: 15px;
+      margin-bottom: 20px;
+      outline: none;
+    }
+
+    .pesquisa:focus {
+      border-color: #3498db;
+    }
+
+    .resumo {
+      background: #e2effb;
+      padding: 15px;
+      border-radius: 9px;
+      margin-bottom: 20px;
+      color: #24527a;
+      font-weight: bold;
+    }
+
+    .card-medicacao {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #e0e6ed;
+      border-left: 5px solid #3498db;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .paciente {
+      color: #17365c;
+      font-size: 19px;
+      margin: 0 0 15px;
+    }
+
+    .medicamento {
+      background: #e8f5ed;
+      color: #21804a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .informacao {
+      margin: 10px 0;
+      color: #4b596b;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    .informacao b {
+      color: #263445;
+    }
+
+    .vazio {
+      text-align: center;
+      background: white;
+      padding: 35px 15px;
+      border-radius: 12px;
+      color: #718096;
+    }
+
+    .erro {
+      color: #c0392b;
+      background: #fdecea;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: auto;
+        margin: 12px;
+        padding: 16px;
+      }
+
+      .titulo {
+        align-items: stretch;
+      }
+
+      .btn-atualizar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="top-nav">
+  <a class="brand" href="/"><img src="/frontend/Logótipo Júlia+ em Tons Lilás.png" alt=""> Vida+</a>
+  <div class="nav-links">
+    <a href="/atendimento.html">Atendimento</a>
+    <a href="/triagem.html">Triagem</a>
+    <a href="/medico.html">Médico</a>
+    <a href="/medicacoes.html">Medicações</a>
+    <a href="/tv.html">Painel TV</a>
+    <a href="/admin.html">Admin</a>
+  </div>
+  <a class="sair" href="/">Sair</a>
+</nav>
+
+
+<div class="container">
+
+  <header class="cabecalho">
+    <div class="logo-hospital">
+      <img
+        src="/logo.svg"
+        alt="Logo do Hospital">
+
+      <h1>Nome do Hospital</h1>
+      <p>Sistema de Gestão Hospitalar</p>
+    </div>
+  </header>
+
+  <div class="titulo">
+    <h2>💊 Medicações Prescritas</h2>
+
+    <button class="btn-atualizar" onclick="carregarMedicacoesPrescritas()">
+      ↻ Atualizar lista
+    </button>
+  </div>
+
+  <input
+    type="text"
+    id="pesquisa"
+    class="pesquisa"
+    placeholder="🔎 Pesquisar paciente ou medicação..."
+    oninput="filtrarMedicacoes()">
+
+  <div class="resumo" id="resumo">
+    Carregando medicações...
+  </div>
+
+  <div id="listaMedicacoes">
+    <div class="vazio">Carregando registros...</div>
+  </div>
+
+</div>
+
+<script>
+let medicacoesCarregadas = [];
+
+async function carregarMedicacoesPrescritas() {
+  const div = document.getElementById("listaMedicacoes");
+  const resumo = document.getElementById("resumo");
+
+  div.innerHTML = '<div class="vazio">Carregando medicações...</div>';
+  resumo.textContent = "Buscando registros...";
+
+  try {
+    const resposta = await fetch("/medicacoes");
+
+    if (!resposta.ok) {
+      throw new Error("Erro ao consultar o servidor.");
+    }
+
+    medicacoesCarregadas = await resposta.json();
+
+    resumo.textContent =
+      "Total de prescrições: " + medicacoesCarregadas.length;
+
+    filtrarMedicacoes();
+
+  } catch (erro) {
+    console.error(erro);
+
+    resumo.textContent = "Não foi possível carregar os registros.";
+
+    div.innerHTML = `
+      <div class="erro">
+        Erro de conexão. Verifique se o servidor está funcionando.
+      </div>
+    `;
+  }
+}
+
+function filtrarMedicacoes() {
+  const pesquisa = document
+    .getElementById("pesquisa")
+    .value
+    .toLowerCase()
+    .trim();
+
+  const filtradas = medicacoesCarregadas.filter(c =>
+    (c.paciente || "").toLowerCase().includes(pesquisa) ||
+    (c.medicacao || "").toLowerCase().includes(pesquisa)
+  );
+
+  mostrarMedicacoes(filtradas);
+}
+
+function mostrarMedicacoes(lista) {
+  const div = document.getElementById("listaMedicacoes");
+
+  div.innerHTML = "";
+
+  if (lista.length === 0) {
+    div.innerHTML = `
+      <div class="vazio">
+        <h2>📋</h2>
+        <h3>Nenhuma medicação encontrada</h3>
+        <p>Não existem registros correspondentes à pesquisa.</p>
+      </div>
+    `;
+    return;
+  }
+
+  lista.forEach(c => {
+    const card = document.createElement("div");
+    card.className = "card-medicacao";
+
+    const paciente = document.createElement("h3");
+    paciente.className = "paciente";
+    paciente.textContent = "👤 " + (c.paciente || "Paciente não informado");
+
+    const medicamento = document.createElement("div");
+    medicamento.className = "medicamento";
+    medicamento.textContent = "💊 " + (c.medicacao || "Não informado");
+
+    const diagnostico = document.createElement("p");
+    diagnostico.className = "informacao";
+    const diagnosticoLabel = document.createElement("b");
+    diagnosticoLabel.textContent = "Diagnóstico: ";
+    diagnostico.append(diagnosticoLabel, c.diagnostico || "Não informado");
+
+    const observacao = document.createElement("p");
+    observacao.className = "informacao";
+    const observacaoLabel = document.createElement("b");
+    observacaoLabel.textContent = "Observações: ";
+    observacao.append(observacaoLabel, c.obs || "Nenhuma");
+
+    card.append(paciente, medicamento, diagnostico, observacao);
+    div.appendChild(card);
+  });
+}
+
+carregarMedicacoesPrescritas();
+</script>
+
+</body>
+</html>

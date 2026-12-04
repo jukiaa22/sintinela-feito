@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>Adimin - Cadastro simples</title>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a class="brand" href="/"><img src="/frontend/img.png" alt=""> Vida+</a>
+  <div class="nav-links">
+    <a href="/atendimento.html">Atendimento</a>
+    <a href="/triagem.html">Triagem</a>
+    <a href="/medico.html">Médico</a>
+    <a href="/medicacoes.html">Medicações</a>
+    <a href="/tv.html">Painel TV</a>
+    <a href="/admin.html">Admin</a>
+  </div>
+  <a class="sair" href="/">Sair</a>
+</nav>
+
+    <div class="container">
+        <a href="index.html" style="text-decoration: none;
+        color: #3498db;
+        font-size: 14px; display: inline-block;
+        margin-bottom: 12px;"> Voltar para o login</a>
+<button type="button" class="btn-almoxarifado" onclick="window.location.href='almoxarifado.html'">Acessar Almoxarifado</button>
+
+        <h2><img src="/frontend/Logótipo Júlia+ em Tons Lilás.png" width="30" alt=""> Cadastrar Usuário</h2>
+
+        <form id="formUsuario">
+            <input type="text" id="usuario" placeholder="Nome de Usuario
+            (login)" required>
+            <input type="password" id="senha" placeholder="senha" required>
+
+            <select id="tipo" required>
+                <option value="">Selecione o setor</option>
+                <option value="atendimento">Atendimento</option>
+                <option value="triagem">Triagem</option>
+                <option value="medico">Médico</option>
+            </select>
+
+            <button type="submit">Cadastrar Usuario</button>
+        </form>
+
+        <hr style="margin: 25px 0; border: none; border-top: 1px solid #ccc">
+
+        <h3> Usuarios Cadastrados</h3>
+        <div id="listaUsuarios"></div>
+    </div>
+
+
+<script>
+const form = document.getElementById("formUsuario");
+
+form.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const senha = document.getElementById("senha").value;
+    const tipo = document.getElementById("tipo").value;
+
+    try {
+        const resposta = await fetch("/usuarios", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                usuario: usuario,
+                senha: senha,
+                tipo: tipo
+            })
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok) {
+            alert("Erro ao cadastrar: " + (dados.erro || resposta.status));
+            return;
+        }
+
+        alert("Usuário cadastrado com sucesso!");
+
+        form.reset();
+        await carregarUsuarios();
+
+    } catch (erro) {
+        console.error("Erro no cadastro:", erro);
+        alert("Não foi possível conectar ao servidor. Confira se ele está iniciado.");
+    }
+});
+
+async function carregarUsuarios() {
+    const lista = document.getElementById("listaUsuarios");
+
+    try {
+        const resposta = await fetch("/usuarios");
+
+        if (!resposta.ok) {
+            throw new Error("Erro HTTP " + resposta.status);
+        }
+
+        const usuarios = await resposta.json();
+        lista.replaceChildren();
+
+        if (usuarios.length === 0) {
+            lista.textContent = "Nenhum usuário cadastrado.";
+            return;
+        }
+
+        usuarios.forEach(function(u) {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.textContent = "Usuário: " + u.usuario + " | Setor: " + u.tipo;
+            lista.appendChild(card);
+        });
+
+    } catch (erro) {
+        console.error("Erro ao carregar usuários:", erro);
+        lista.textContent = "Erro ao carregar usuários.";
+    }
+}
+
+carregarUsuarios();
+</script>
+
+</body>
+</html>
